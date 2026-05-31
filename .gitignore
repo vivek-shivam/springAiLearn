@@ -1,0 +1,10 @@
+# Ignore the section1 source directory
+/src/main/java/com/vivek/openai/section1/
+
+/.idea
+/mvnw
+/mvnw.cmd
+/target
+/HELP.md
+
+
