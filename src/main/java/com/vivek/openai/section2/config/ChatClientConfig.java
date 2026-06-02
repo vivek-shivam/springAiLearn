@@ -1,6 +1,8 @@
 package com.vivek.openai.section2.config;
 
+import com.vivek.openai.section2.advisors.TokenUsageAuditAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,11 +14,14 @@ public class ChatClientConfig {
 
     @Bean
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder) {
-        var options = OpenAiChatOptions.builder().model("gpt-5.4-mini").temperature(0.8);
+        var options = OpenAiChatOptions.builder()
+                .model("gpt-5.4-nano")
+                .temperature(0.8)
+                .maxCompletionTokens(100);
         return chatClientBuilder
                 .defaultOptions(options)
-//                .defaultAdvisors(List.of(new SimpleLoggerAdvisor(),
-//                        new TokenUsageAuditAdvisor()))
+                .defaultAdvisors(List.of(new SimpleLoggerAdvisor(),
+                        new TokenUsageAuditAdvisor()))
                 .defaultSystem("""
                         You are an internal HR assistant. Your role is to help\s
                         employees with questions related to HR policies, such as\s
